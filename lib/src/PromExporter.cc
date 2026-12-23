@@ -1,5 +1,6 @@
 #include <drogon/plugins/PromExporter.h>
 #include <drogon/HttpAppFramework.h>
+#include <drogon/utils/Utilities.h>
 #include <drogon/utils/monitoring/Counter.h>
 #include <drogon/utils/monitoring/Gauge.h>
 #include <drogon/utils/monitoring/Histogram.h>

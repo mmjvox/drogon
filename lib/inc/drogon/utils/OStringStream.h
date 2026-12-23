@@ -49,16 +49,10 @@ class OStringStream
     template <typename T>
     OStringStream &operator<<(T &&value)
     {
-        if constexpr (std::is_floating_point_v<std::decay_t<T>>)
+        if constexpr (std::is_same_v<std::decay_t<T>, float> ||
+                      std::is_same_v<std::decay_t<T>, double>)
         {
-            if constexpr (std::is_same_v<std::decay_t<T>, float>)
-            {
-                buffer_.append(utils::floatToString(value));
-            }
-            else
-            {
-                buffer_.append(utils::floatToString(static_cast<double>(value)));
-            }
+            buffer_.append(utils::floatToString(value));
             return *this;
         }
         else if constexpr (internal::CanConvertToString<T>::value)
