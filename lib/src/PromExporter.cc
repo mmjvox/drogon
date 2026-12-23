@@ -152,7 +152,7 @@ static std::string exportCollector(
                 res.pop_back();
                 res.append("}");
             }
-            res.append(" ").append(std::to_string(sample.value));
+            res.append(" ").append(utils::floatToString(sample.value));
             if (sample.timestamp.microSecondsSinceEpoch() > 0)
             {
                 res.append(" ")
