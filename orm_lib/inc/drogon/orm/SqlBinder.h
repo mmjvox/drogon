@@ -516,7 +516,7 @@ class DROGON_EXPORT SqlBinder : public trantor::NonCopyable
         {
             return operator<<((double)f);
         }
-        return operator<<(std::to_string(f));
+        return operator<<(drogon::utils::floatToString(f));
     }
 
     self &operator<<(double f);
