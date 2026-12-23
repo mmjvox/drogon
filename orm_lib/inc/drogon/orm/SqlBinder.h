@@ -13,6 +13,7 @@
  */
 
 #pragma once
+#include <drogon/utils/Utilities.h>
 #include <drogon/exports.h>
 #include <drogon/orm/DbTypes.h>
 #include <drogon/orm/Exception.h>

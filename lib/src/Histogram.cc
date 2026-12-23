@@ -1,3 +1,4 @@
+#include <drogon/utils/Utilities.h>
 #include <drogon/utils/monitoring/Histogram.h>
 using namespace drogon;
 using namespace drogon::monitoring;
