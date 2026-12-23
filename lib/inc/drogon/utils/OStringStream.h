@@ -13,9 +13,11 @@
  */
 
 #pragma once
+#include <drogon/utils/Utilities.h>
 #include <string>
 #include <sstream>
 #include <string_view>
+#include <type_traits>
 
 namespace drogon
 {
@@ -47,7 +49,19 @@ class OStringStream
     template <typename T>
     OStringStream &operator<<(T &&value)
     {
-        if constexpr (internal::CanConvertToString<T>::value)
+        if constexpr (std::is_floating_point_v<std::decay_t<T>>)
+        {
+            if constexpr (std::is_same_v<std::decay_t<T>, float>)
+            {
+                buffer_.append(utils::floatToString(value));
+            }
+            else
+            {
+                buffer_.append(utils::floatToString(static_cast<double>(value)));
+            }
+            return *this;
+        }
+        else if constexpr (internal::CanConvertToString<T>::value)
         {
             buffer_.append(std::to_string(std::forward<T>(value)));
             return *this;
